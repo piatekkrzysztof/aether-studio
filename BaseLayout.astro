@@ -1,0 +1,86 @@
+---
+/**
+ * BaseLayout.astro
+ * Aether Studio — Root Layout
+ * Handles: SEO meta, font loading, global CSS, skip link
+ */
+
+export interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonicalURL?: string;
+}
+
+const {
+  title = 'Aether Studio — AI Brand Identity for Premium Marks',
+  description = 'Generate complete visual identities, moodboards, and campaign assets with AI. Built for studios and brands that demand craft without compromise.',
+  ogImage = '/og-default.jpg',
+  canonicalURL = Astro.url.href,
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0D1017" />
+
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalURL} />
+
+  <!-- OG / Social -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content={canonicalURL} />
+  <meta property="og:title"       content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image"       content={ogImage} />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <meta name="twitter:image"      content={ogImage} />
+
+  <!-- Favicon (placeholder — replace with real assets) -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Preconnect for Google Fonts (performance) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Global styles (imported via Vite/Astro) -->
+  <style is:global>
+    /* Critical CSS inline to avoid FOUC */
+    html { background: #0D1017; }
+    body { opacity: 0; animation: fade-in 0.4s 0.1s ease forwards; }
+    @keyframes fade-in { to { opacity: 1 } }
+  </style>
+</head>
+
+<body>
+  <!-- Skip to main content (A11y) -->
+  <a
+    href="#main-content"
+    class="
+      absolute left-4 top-4 z-[9999]
+      px-4 py-2 rounded-lg
+      bg-aether-frost text-aether-void text-sm font-medium
+      -translate-y-16 focus:translate-y-0
+      transition-transform duration-200
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-void
+    "
+  >
+    Skip to main content
+  </a>
+
+  <!-- Navigation Island -->
+  <slot name="nav" />
+
+  <!-- Main Content -->
+  <main id="main-content" tabindex="-1">
+    <slot />
+  </main>
+
+  <!-- Footer slot -->
+  <slot name="footer" />
+</body>
+</html>

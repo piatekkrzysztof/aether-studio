@@ -1,0 +1,152 @@
+---
+/**
+ * BentoCard.astro
+ * Aether Studio — Reusable Bento Grid Card
+ *
+ * Variants:
+ *  "panel"     — glass-2, primary content (most used)
+ *  "highlight" — glass-3 + glow, featured outputs
+ *  "editorial" — glass-1, subtle fragment/accent card
+ *  "live"      — panel + live indicator + shimmer animation
+ *
+ * Sizes via colSpan / rowSpan (1–7 for 7-col desktop bento)
+ */
+
+export interface Props {
+  variant?: 'panel' | 'highlight' | 'editorial' | 'live';
+  colSpan?: number;
+  rowSpan?: number;
+  colSpanMd?: number;
+  colSpanSm?: number;
+  label?: string;
+  isLive?: boolean;
+  depth?: number;         // parallax depth multiplier (0.01–0.1)
+  class?: string;
+  revealDelay?: 1 | 2 | 3 | 4 | 5;
+  href?: string;          // makes card a link
+  ariaLabel?: string;
+}
+
+const {
+  variant = 'panel',
+  colSpan = 3,
+  rowSpan = 1,
+  label,
+  isLive = false,
+  depth,
+  class: extraClass = '',
+  revealDelay,
+  href,
+  ariaLabel,
+} = Astro.props;
+
+/* Glass level per variant */
+const glassClass = {
+  panel:     'glass-2',
+  highlight: 'glass-3',
+  editorial: 'glass-1',
+  live:      'glass-2',
+}[variant];
+
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  href={href}
+  aria-label={ariaLabel}
+  class:list={[
+    'bento-card relative overflow-hidden',
+    glassClass,
+    'rounded-card2',
+    extraClass,
+    href && 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-frost',
+  ]}
+  style={[
+    `grid-column: span ${colSpan}`,
+    rowSpan > 1 && `grid-row: span ${rowSpan}`,
+  ].filter(Boolean).join('; ')}
+  data-depth={depth?.toString()}
+  data-reveal={revealDelay !== undefined ? '' : undefined}
+  data-delay={revealDelay?.toString()}
+  role={href ? 'link' : undefined}
+>
+  <!-- Inner rim highlight (pseudo via before) -->
+
+  <!-- Optional label badge -->
+  {label && (
+    <div class="absolute top-4 left-4 z-20">
+      {isLive ? (
+        <div class="flex items-center gap-1.5">
+          <div class="live-dot" aria-hidden="true"></div>
+          <span class="text-label">{label}</span>
+        </div>
+      ) : (
+        <span class="text-label">{label}</span>
+      )}
+    </div>
+  )}
+
+  <!-- Slot content -->
+  <slot />
+
+  <!-- Hover shimmer on interactive variants -->
+  {(variant === 'panel' || variant === 'live' || href) && (
+    <div
+      class="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none shimmer rounded-card2"
+      aria-hidden="true"
+    ></div>
+  )}
+
+  <!-- Live variant: animated bottom rim -->
+  {variant === 'live' && (
+    <div
+      class="absolute inset-x-0 bottom-0 h-px opacity-50 animate-shimmer"
+      style="background: linear-gradient(90deg, transparent, var(--c-lilac), transparent)"
+      aria-hidden="true"
+    ></div>
+  )}
+</Tag>
+
+<style>
+  .bento-card {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.3s ease;
+    will-change: transform;
+  }
+
+  /* Hover lift for interactive cards */
+  a.bento-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.10);
+  }
+
+  /* Inner rim via CSS */
+  .bento-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.01) 40%,
+      transparent 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Highlight variant glow */
+  :global(.bento-card[class*="glass-3"]) {
+    box-shadow:
+      0 12px 48px rgba(0, 0, 0, 0.4),
+      0 0 60px rgba(139, 127, 168, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+</style>

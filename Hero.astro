@@ -1,0 +1,583 @@
+---
+/**
+ * Hero.astro
+ * Aether Studio — Hero Section
+ * 
+ * Wow Factor: "Adaptive Bento Canvas"
+ * — Layered cinematic copy with display serif
+ * — Cards breathe and reflow on scroll/cursor
+ * — Parallax depth layers on desktop
+ * — Mobile: story rail + prominent headline
+ * — Grain + gradient atmosphere
+ * — Live status panel with typing cursor
+ */
+---
+
+<section
+  id="hero"
+  class="relative min-h-screen overflow-hidden"
+  aria-labelledby="hero-headline"
+>
+  <!-- ─── ATMOSPHERE LAYER (background gradients + orbs) ─── -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <!-- Base gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br from-aether-void via-aether-ink to-[#0E0B18]"></div>
+
+    <!-- Orb: frost (top-right) -->
+    <div
+      id="orb-frost"
+      class="absolute -top-32 -right-32 w-[600px] h-[600px] rounded-full opacity-[0.08]"
+      style="background: radial-gradient(circle, #A8C8DC 0%, #8B7FA8 50%, transparent 70%); filter: blur(80px);"
+    ></div>
+
+    <!-- Orb: lilac (bottom-left) -->
+    <div
+      id="orb-lilac"
+      class="absolute -bottom-48 -left-24 w-[500px] h-[500px] rounded-full opacity-[0.07]"
+      style="background: radial-gradient(circle, #8B7FA8 0%, #5A4E78 50%, transparent 70%); filter: blur(100px);"
+    ></div>
+
+    <!-- Orb: signal (center-right) -->
+    <div
+      class="absolute top-1/2 right-1/4 -translate-y-1/2 w-[300px] h-[300px] rounded-full opacity-[0.04] animate-pulse-glow"
+      style="background: radial-gradient(circle, #C8A8D4 0%, transparent 70%); filter: blur(60px);"
+    ></div>
+
+    <!-- Fine grid lines (editorial tech feel) -->
+    <div
+      class="absolute inset-0 opacity-[0.025]"
+      style="
+        background-image:
+          linear-gradient(to right, #8892A8 1px, transparent 1px),
+          linear-gradient(to bottom, #8892A8 1px, transparent 1px);
+        background-size: 80px 80px;
+      "
+    ></div>
+  </div>
+
+  <!-- ─── MAIN CONTENT CONTAINER ─────────────────────────── -->
+  <div class="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-28 sm:pt-36 lg:pt-40 pb-20">
+
+    <!-- ─── EYEBROW LABEL ───────────────────────────────── -->
+    <div class="flex items-center gap-3 mb-8 sm:mb-10" data-reveal>
+      <div class="live-dot" aria-hidden="true"></div>
+      <span class="text-label">
+        AI Identity Studio — v2.4 <span class="text-aether-stone ml-2">|</span>
+        <span class="ml-2 text-aether-lavender">Editorial · Premium · Precise</span>
+      </span>
+    </div>
+
+    <!-- ─── HERO LAYOUT: HEADLINE + BENTO GRID ─────────── -->
+    <div class="lg:grid lg:grid-cols-12 lg:gap-8 lg:items-start">
+
+      <!-- ─── LEFT: CINEMATIC COPY COLUMN ──────────────── -->
+      <div class="lg:col-span-5 xl:col-span-4 space-y-8 sm:space-y-10 lg:pt-4">
+
+        <!-- Main headline — editorial serif -->
+        <div data-reveal data-delay="1">
+          <h1
+            id="hero-headline"
+            class="display"
+            style="
+              font-size: var(--text-hero);
+              font-weight: 300;
+              line-height: 0.92;
+              letter-spacing: -0.04em;
+              color: var(--c-white);
+            "
+          >
+            Brand<br>
+            <em style="font-style: italic; color: var(--c-lavender);">identity</em><br>
+            <span style="color: var(--c-pearl);">imagined</span><br>
+            by AI.
+          </h1>
+        </div>
+
+        <!-- Sub-copy — interface type -->
+        <div data-reveal data-delay="2" class="max-w-sm">
+          <p class="text-aether-silver text-[1.0625rem] leading-relaxed font-light">
+            From prompt to full visual system — logos, moodboards, brand palettes and campaign assets.
+            Built for studios that move fast without losing craft.
+          </p>
+        </div>
+
+        <!-- CTA cluster -->
+        <div class="flex flex-wrap gap-3" data-reveal data-delay="3">
+          <a
+            href="#demo"
+            class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-medium text-aether-void transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-frost focus-visible:ring-offset-2 focus-visible:ring-offset-aether-ink"
+            style="background: linear-gradient(135deg, #A8C8DC 0%, #B4AACB 50%, #C8A8D4 100%); box-shadow: 0 0 40px rgba(139,127,168,0.25);"
+            aria-describedby="cta-subtext"
+          >
+            Generate Now
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M10 5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a
+            href="#capabilities"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-medium text-aether-pearl glass-2 hover:border-aether-lilac transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-frost"
+          >
+            See Examples
+          </a>
+        </div>
+
+        <p id="cta-subtext" class="text-2xs text-aether-pewter mt-1" data-reveal data-delay="3">
+          No CC required · First brand kit free
+        </p>
+
+        <!-- Stats row -->
+        <div class="flex gap-8 pt-2 border-t border-aether-stone/30" data-reveal data-delay="4">
+          {[
+            { value: '2,400+', label: 'Brand kits generated' },
+            { value: '94%',    label: 'Client approval rate' },
+            { value: '<3min',  label: 'Time to first output' },
+          ].map((stat) => (
+            <div>
+              <div class="display text-xl font-light text-aether-pearl tracking-tight">{stat.value}</div>
+              <div class="text-2xs text-aether-pewter mt-0.5 leading-snug">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- ─── RIGHT: ADAPTIVE BENTO CANVAS ─────────────── -->
+      <!--
+        The "Wow Factor" — this grid breathes with the user.
+        Desktop: 7-column bento with parallax depth layers.
+        Mobile: collapses to story rail (overflow-x: scroll, snap).
+        Cards carry different "weights" — some full panels, some editorial fragments.
+      -->
+      <div
+        class="lg:col-span-7 xl:col-span-8 mt-16 lg:mt-0"
+        id="hero-bento"
+        aria-label="AI Brand generation preview"
+        role="region"
+      >
+        <!-- DESKTOP BENTO GRID -->
+        <div
+          id="bento-desktop"
+          class="hidden lg:grid grid-cols-7 grid-rows-[auto] gap-3 xl:gap-4"
+          style="grid-template-rows: repeat(3, minmax(140px, auto));"
+        >
+          <!-- ── CARD A: Featured Output (large, top-left) ── -->
+          <div
+            class="bento-card col-span-4 row-span-2 glass-2 rounded-card2 overflow-hidden relative group"
+            data-depth="0.04"
+            data-reveal
+            data-delay="2"
+          >
+            <!-- Simulated output preview -->
+            <div class="absolute inset-0" style="background: linear-gradient(135deg, #0D1017 0%, #1A1520 60%, #0E0B18 100%);">
+              <!-- Abstract brand mark visualization -->
+              <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <radialGradient id="rg1" cx="30%" cy="40%" r="50%">
+                    <stop offset="0%" stop-color="#A8C8DC" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#8B7FA8" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="rg2" cx="70%" cy="60%" r="40%">
+                    <stop offset="0%" stop-color="#C8A8D4" stop-opacity="0.6"/>
+                    <stop offset="100%" stop-color="#5A4E78" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="400" height="320" fill="url(#rg1)" opacity="0.5"/>
+                <rect width="400" height="320" fill="url(#rg2)" opacity="0.5"/>
+                <!-- Geometric brand mark -->
+                <g transform="translate(200 160)" opacity="0.7">
+                  <polygon points="0,-70 60,35 -60,35" stroke="#C4DAEC" stroke-width="1" fill="none" opacity="0.6"/>
+                  <polygon points="0,-42 36,21 -36,21" stroke="#B4AACB" stroke-width="1.5" fill="none" opacity="0.8"/>
+                  <circle cx="0" cy="0" r="8" fill="#E0EEF8" opacity="0.9"/>
+                </g>
+                <!-- Fine lines -->
+                <line x1="0" y1="0" x2="400" y2="320" stroke="#8892A8" stroke-width="0.3" opacity="0.2"/>
+                <line x1="400" y1="0" x2="0" y2="320" stroke="#8892A8" stroke-width="0.3" opacity="0.2"/>
+              </svg>
+            </div>
+
+            <!-- Content overlay -->
+            <div class="relative z-10 p-6 h-full flex flex-col justify-between">
+              <!-- Top: output type badge -->
+              <div class="flex items-center justify-between">
+                <span class="text-label">Visual Identity System</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full glass-3 text-2xs text-aether-aurora">
+                  <div class="live-dot" aria-hidden="true"></div>
+                  Rendering
+                </span>
+              </div>
+
+              <!-- Brand name (simulated output) -->
+              <div>
+                <div class="display text-3xl font-light text-aether-pearl tracking-tight mb-1">Nuvelo</div>
+                <div class="text-2xs text-aether-silver">Luxury wellness · Biophilic identity system</div>
+
+                <!-- Colour swatches (output preview) -->
+                <div class="flex gap-2 mt-4" aria-label="Generated brand palette">
+                  {[
+                    { c: '#D4CEEA', label: 'Bloom' },
+                    { c: '#8B7FA8', label: 'Core' },
+                    { c: '#A8D4C8', label: 'Aurora' },
+                    { c: '#2E3347', label: 'Deep' },
+                    { c: '#F2F4F8', label: 'White' },
+                  ].map((swatch) => (
+                    <div
+                      class="w-8 h-8 rounded-lg shadow-glass-sm ring-1 ring-white/10 transition-transform duration-200 hover:-translate-y-0.5 hover:scale-110"
+                      style={`background: ${swatch.c}`}
+                      aria-label={swatch.label}
+                      title={swatch.label}
+                    ></div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <!-- Hover shimmer -->
+            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none shimmer rounded-card2"></div>
+          </div>
+
+          <!-- ── CARD B: Prompt Input Live ── -->
+          <div
+            class="bento-card col-span-3 glass-2 rounded-card2 overflow-hidden relative group"
+            data-depth="0.02"
+            data-reveal
+            data-delay="3"
+          >
+            <div class="p-5 h-full flex flex-col justify-between">
+              <div>
+                <div class="text-label mb-3">Prompt Studio</div>
+                <!-- Simulated prompt input -->
+                <div
+                  class="glass-1 rounded-xl px-4 py-3 text-sm text-aether-mist font-light leading-relaxed border border-aether-stone/40"
+                  aria-live="polite"
+                  aria-label="Current prompt being processed"
+                >
+                  <span id="typewriter-text" aria-hidden="true"></span>
+                  <span
+                    class="inline-block w-0.5 h-4 bg-aether-frost ml-0.5 align-middle"
+                    style="animation: live-pulse 1.1s ease-in-out infinite"
+                    aria-hidden="true"
+                  ></span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between mt-4">
+                <div class="text-2xs text-aether-pewter">Processing 3 style variants</div>
+                <!-- Progress dots -->
+                <div class="flex gap-1.5" aria-hidden="true">
+                  {[0, 1, 2].map((i) => (
+                    <div
+                      class="w-1.5 h-1.5 rounded-full"
+                      style={`background: var(--c-lilac); opacity: ${0.3 + i * 0.3}; animation: pulse-glow ${1.5 + i * 0.3}s ease-in-out infinite`}
+                    ></div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── CARD C: Moodboard fragment ── -->
+          <div
+            class="bento-card col-span-2 glass-1 rounded-card2 overflow-hidden relative group"
+            data-depth="0.06"
+            data-reveal
+            data-delay="2"
+          >
+            <div class="absolute inset-0" style="background: linear-gradient(160deg, #1A1520 0%, #0D1017 100%);">
+              <!-- Moodboard texture strips -->
+              <div class="absolute inset-0 flex flex-col gap-0.5">
+                {[
+                  'rgba(168,200,220,0.15)',
+                  'rgba(139,127,168,0.12)',
+                  'rgba(200,168,212,0.1)',
+                  'rgba(168,212,200,0.08)',
+                  'rgba(168,200,220,0.06)',
+                ].map((bg) => (
+                  <div class="flex-1" style={`background: ${bg}`}></div>
+                ))}
+              </div>
+            </div>
+            <div class="relative z-10 p-4 h-full flex flex-col justify-end">
+              <div class="text-label mb-1">Moodboard</div>
+              <div class="text-2xs text-aether-silver">12 references · Curated</div>
+            </div>
+          </div>
+
+          <!-- ── CARD D: Typography specimen ── -->
+          <div
+            class="bento-card col-span-5 glass-2 rounded-card2 overflow-hidden relative group"
+            data-depth="0.03"
+            data-reveal
+            data-delay="4"
+          >
+            <div class="p-5 flex items-center justify-between gap-4 h-full">
+              <!-- Type specimen -->
+              <div class="flex-1 min-w-0">
+                <div class="text-label mb-2">Type System</div>
+                <div class="display text-4xl font-light text-aether-pearl tracking-tight leading-none overflow-hidden">
+                  Aa Bb Cc
+                </div>
+                <div class="text-xs text-aether-pewter mt-2 font-light tracking-wider uppercase">Cormorant · Display</div>
+              </div>
+              <!-- Scale preview -->
+              <div class="shrink-0 space-y-1.5 text-right">
+                {['H1 — 72px', 'H2 — 48px', 'Body — 16px', 'Label — 11px'].map((size) => (
+                  <div class="text-2xs text-aether-pewter font-mono">{size}</div>
+                ))}
+              </div>
+            </div>
+            <!-- Hover shimmer -->
+            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none shimmer"></div>
+          </div>
+
+          <!-- ── CARD E: Output count (editorial number) ── -->
+          <div
+            class="bento-card col-span-2 glass-2 rounded-card2 overflow-hidden relative group"
+            data-depth="0.08"
+            data-reveal
+            data-delay="3"
+          >
+            <div class="p-5 h-full flex flex-col justify-between">
+              <div class="text-label">Outputs today</div>
+              <div>
+                <div class="display text-5xl font-light text-aether-pearl tracking-tight leading-none" aria-label="847 outputs generated today">
+                  847
+                </div>
+                <div class="flex items-center gap-1.5 mt-2">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M6 9V3M3 6l3-3 3 3" stroke="#A8D4C8" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="text-2xs text-aether-aurora">+12% vs yesterday</span>
+                </div>
+              </div>
+            </div>
+            <!-- Animated rim light -->
+            <div
+              class="absolute inset-x-0 bottom-0 h-px opacity-60 animate-shimmer"
+              style="background: linear-gradient(90deg, transparent, #8B7FA8, transparent)"
+              aria-hidden="true"
+            ></div>
+          </div>
+        </div>
+
+        <!-- MOBILE STORY RAIL (horizontal scroll) -->
+        <div
+          id="bento-mobile"
+          class="lg:hidden -mx-5 px-5"
+          aria-label="AI Brand generation examples"
+        >
+          <!-- Primary featured card (full width on mobile) -->
+          <div class="glass-2 rounded-card2 overflow-hidden mb-3 p-5">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-label">Visual Identity — Nuvelo</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full glass-3 text-2xs text-aether-aurora">
+                <div class="live-dot" aria-hidden="true"></div>
+                Live
+              </span>
+            </div>
+            <!-- Mobile palette -->
+            <div class="flex gap-2 mb-4" aria-label="Brand palette">
+              {['#D4CEEA','#8B7FA8','#A8D4C8','#2E3347','#F2F4F8'].map((c) => (
+                <div class="flex-1 h-10 rounded-lg ring-1 ring-white/10" style={`background: ${c}`}></div>
+              ))}
+            </div>
+            <div class="display text-2xl font-light text-aether-pearl">Nuvelo Brand System</div>
+            <div class="text-xs text-aether-silver mt-1">Luxury wellness · Biophilic identity</div>
+          </div>
+
+          <!-- Horizontal scroll rail -->
+          <div
+            class="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-4"
+            style="scrollbar-width: none; -ms-overflow-style: none;"
+            role="list"
+            aria-label="More examples"
+          >
+            {[
+              { label: 'Prompt Studio', sub: '3 variants', accent: '#8B7FA8' },
+              { label: 'Type System', sub: 'Cormorant Display', accent: '#A8C8DC' },
+              { label: 'Moodboard', sub: '12 references', accent: '#C8A8D4' },
+              { label: 'Output Stats', sub: '847 today', accent: '#A8D4C8' },
+            ].map((card) => (
+              <div
+                class="glass-2 rounded-card2 p-4 snap-center shrink-0 w-44 flex flex-col justify-between"
+                style={`min-height: 120px; border-top: 2px solid ${card.accent}40`}
+                role="listitem"
+              >
+                <div class="text-label">{card.label}</div>
+                <div class="text-xs text-aether-silver">{card.sub}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SCROLL PROMPT ─────────────────────────────────── -->
+    <div
+      class="flex items-center gap-3 mt-16 sm:mt-20 lg:mt-24"
+      aria-hidden="true"
+      data-reveal
+      data-delay="5"
+    >
+      <div class="w-10 h-px bg-aether-stone"></div>
+      <span class="text-label">Scroll to explore</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="animate-bounce">
+        <path d="M7 2v10M4 9l3 3 3-3" stroke="#4A5068" stroke-width="1.25" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { animate, scroll, inView } from 'motion';
+
+  /* ─── 1. SCROLL REVEAL ─────────────────────────────────── */
+  const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
+  
+  revealEls.forEach((el) => observer.observe(el));
+
+  /* ─── 2. PARALLAX DEPTH CARDS ─────────────────────────── */
+  const bentoCards = document.querySelectorAll<HTMLElement>('[data-depth]');
+  const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.innerWidth < 1024;
+
+  if (!isReducedMotion && !isMobile) {
+    document.addEventListener('mousemove', (e) => {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const dx = (e.clientX - cx) / cx;
+      const dy = (e.clientY - cy) / cy;
+
+      bentoCards.forEach((card) => {
+        const depth = parseFloat(card.dataset.depth || '0.02');
+        const tx = dx * depth * 30;
+        const ty = dy * depth * 20;
+        card.style.transform = `translate(${tx}px, ${ty}px)`;
+      });
+    });
+  }
+
+  /* ─── 3. SCROLL-DRIVEN BENTO REFLOW ───────────────────── */
+  if (!isReducedMotion && !isMobile) {
+    const bento = document.getElementById('bento-desktop');
+    if (bento) {
+      let scrollY = 0;
+      let ticking = false;
+
+      window.addEventListener('scroll', () => {
+        scrollY = window.scrollY;
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            // Subtle perspective shift as user scrolls into page
+            const progress = Math.min(scrollY / 600, 1);
+            bento.style.transform = `perspective(1200px) rotateX(${progress * -2}deg) translateY(${-progress * 20}px)`;
+            bento.style.opacity = String(1 - progress * 0.15);
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+  }
+
+  /* ─── 4. TYPEWRITER EFFECT ─────────────────────────────── */
+  const typeEl = document.getElementById('typewriter-text');
+  if (typeEl) {
+    const prompts = [
+      '"Minimal luxury skincare brand, muted earth tones, editorial photography style, inspired by Aesop and Bottega Veneta..."',
+      '"Tech startup for architects, brutalist meets soft UI, slate + warm cream palette, strong geometric type..."',
+      '"Artisanal coffee roastery, East African origin story, warm amber and deep espresso, tactile and real..."',
+      '"Wellness app for founders, calm focus energy, biophilic, sage and off-white, Japanese minimalism influence..."',
+    ];
+
+    let pi = 0;
+    let ci = 0;
+    let deleting = false;
+    let delay = 80;
+
+    function type() {
+      const current = prompts[pi];
+      if (!deleting) {
+        typeEl.textContent = current.slice(0, ci + 1);
+        ci++;
+        if (ci === current.length) {
+          deleting = true;
+          delay = 2400; // Pause at end
+        } else {
+          delay = 45 + Math.random() * 40;
+        }
+      } else {
+        typeEl.textContent = current.slice(0, ci - 1);
+        ci--;
+        if (ci === 0) {
+          deleting = false;
+          pi = (pi + 1) % prompts.length;
+          delay = 600;
+        } else {
+          delay = 22;
+        }
+      }
+      setTimeout(type, delay);
+    }
+
+    setTimeout(type, 1200);
+  }
+
+  /* ─── 5. ORB PARALLAX (desktop only) ──────────────────── */
+  if (!isReducedMotion && !isMobile) {
+    const orbFrost = document.getElementById('orb-frost');
+    const orbLilac = document.getElementById('orb-lilac');
+
+    window.addEventListener('scroll', () => {
+      if (!orbFrost || !orbLilac) return;
+      const sy = window.scrollY;
+      orbFrost.style.transform = `translateY(${sy * 0.12}px)`;
+      orbLilac.style.transform = `translateY(${-sy * 0.08}px)`;
+    }, { passive: true });
+  }
+</script>
+
+<style>
+  /* Bento card transition */
+  .bento-card {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+
+  /* Prevent layout shift on mobile rail */
+  #bento-mobile [class*="overflow-x-auto"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Inner rim light on cards */
+  .bento-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4 }
+    50%       { opacity: 0.85 }
+  }
+</style>

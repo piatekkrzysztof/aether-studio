@@ -1,0 +1,110 @@
+---
+/**
+ * index.astro
+ * Aether Studio — Homepage
+ * Assembles all section components in semantic order
+ */
+
+import BaseLayout      from '../layouts/BaseLayout.astro';
+import Navigation      from '../components/layout/Navigation.astro';
+import Hero            from '../components/bento/Hero.astro';
+// Future sections (uncomment as built):
+// import WhatItGenerates from '../components/sections/WhatItGenerates.astro';
+// import BentoCapabilities from '../components/sections/BentoCapabilities.astro';
+// import PromptToBrand from '../components/sections/PromptToBrand.astro';
+// import Gallery from '../components/sections/Gallery.astro';
+// import Workflow from '../components/sections/Workflow.astro';
+// import BrandTiers from '../components/sections/BrandTiers.astro';
+// import Testimonials from '../components/sections/Testimonials.astro';
+// import FAQ from '../components/sections/FAQ.astro';
+// import Journal from '../components/sections/Journal.astro';
+// import Contact from '../components/sections/Contact.astro';
+---
+
+<BaseLayout>
+  <Navigation slot="nav" transparent />
+
+  <!-- ─── HERO ─────────────────────────────────────────────── -->
+  <Hero />
+
+  <!-- ─── WHAT IT GENERATES (placeholder) ───────────────── -->
+  <section
+    id="capabilities"
+    class="relative py-24 sm:py-32"
+    aria-labelledby="capabilities-heading"
+  >
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="max-w-xl">
+        <div class="flex items-center gap-3 mb-6" data-reveal>
+          <div class="w-8 h-px bg-aether-stone"></div>
+          <span class="text-label">What Aether Generates</span>
+        </div>
+        <h2
+          id="capabilities-heading"
+          class="display text-h2 font-light text-aether-pearl tracking-tight leading-tight mb-6"
+          style="font-size: var(--text-h2)"
+          data-reveal
+          data-delay="1"
+        >
+          Every asset a brand needs,<br>
+          <em class="italic text-aether-lavender">in one session.</em>
+        </h2>
+        <p class="text-aether-silver text-base leading-relaxed font-light max-w-sm" data-reveal data-delay="2">
+          Aether generates complete brand systems — not just logos. From strategy-aligned moodboards to export-ready asset libraries.
+        </p>
+      </div>
+
+      <!-- Capability bento grid placeholder -->
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 mt-16"
+        data-reveal
+        data-delay="3"
+      >
+        {[
+          { icon: '◈', title: 'Visual Identity',   desc: 'Logo system, mark, wordmark, sub-marks and usage rules.' },
+          { icon: '◉', title: 'Brand Palette',      desc: 'Colour theory–driven palettes with accessibility grades.' },
+          { icon: '◐', title: 'Type Systems',       desc: 'Display and interface font pairings with scale hierarchy.' },
+          { icon: '◑', title: 'Moodboards',         desc: '12–24 curated reference images per session, art-directed.' },
+          { icon: '◒', title: 'Campaign Assets',    desc: 'Social, OOH and editorial layouts ready to export.' },
+          { icon: '◓', title: 'Copy Directions',    desc: 'Tone of voice guidelines with example headlines.' },
+          { icon: '▣',  title: 'Motion Language',   desc: 'Micro-interaction principles and easing specifications.' },
+          { icon: '◌', title: 'Brand Deck',         desc: 'Presentation-ready PDF brand book, auto-generated.' },
+        ].map((cap) => (
+          <article class="glass-2 rounded-card2 p-6 group hover:border-aether-stone transition-all duration-300" data-reveal>
+            <div class="text-2xl text-aether-lilac mb-4 font-light" aria-hidden="true">{cap.icon}</div>
+            <h3 class="text-sm font-medium text-aether-pearl mb-2">{cap.title}</h3>
+            <p class="text-xs text-aether-silver font-light leading-relaxed">{cap.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MORE SECTIONS: add as you build ───────────────── -->
+  <!-- <WhatItGenerates /> -->
+  <!-- <PromptToBrand /> -->
+  <!-- <Gallery /> -->
+  <!-- <Workflow /> -->
+  <!-- <BrandTiers /> -->
+  <!-- <Testimonials /> -->
+  <!-- <FAQ /> -->
+  <!-- <Journal /> -->
+  <!-- <Contact /> -->
+</BaseLayout>
+
+<script>
+  /* Global scroll reveal re-run for new sections */
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-revealed');
+          observer.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+</script>

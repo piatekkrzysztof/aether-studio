@@ -1,0 +1,310 @@
+/*
+ * Aether Studio — Global Stylesheet
+ * Design System: Editorial Tech Luxury + Glassmorphism (controlled)
+ * ─────────────────────────────────────────────────────────────────
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@300;400&display=swap');
+
+/* ─── DESIGN TOKENS (CSS Custom Properties) ──────────────────────── */
+:root {
+  /* Canvas */
+  --c-void:     #07090E;
+  --c-ink:      #0D1017;
+  --c-dusk:     #131720;
+  --c-shadow:   #1A1F2E;
+
+  /* Neutrals */
+  --c-stone:    #2E3347;
+  --c-pewter:   #4A5068;
+  --c-silver:   #8892A8;
+  --c-mist:     #B8C2D4;
+  --c-pearl:    #D8DFE8;
+  --c-white:    #F2F4F8;
+
+  /* Ice Spectrum */
+  --c-frost:    #A8C8DC;
+  --c-ice:      #C4DAEC;
+  --c-glacier:  #E0EEF8;
+
+  /* Lilac Spectrum */
+  --c-deep-lilac: #5A4E78;
+  --c-lilac:    #8B7FA8;
+  --c-lavender: #B4AACB;
+  --c-bloom:    #D4CEEA;
+
+  /* Signal */
+  --c-signal:   #C8A8D4;
+  --c-aurora:   #A8D4C8;
+
+  /* ─── Glass Levels (3 only — hierarchy!) ─── */
+  --glass-1-bg:     rgba(19, 23, 32, 0.6);   /* base panels */
+  --glass-1-border: rgba(255, 255, 255, 0.05);
+  --glass-1-blur:   4px;
+
+  --glass-2-bg:     rgba(26, 31, 46, 0.7);   /* elevated cards */
+  --glass-2-border: rgba(255, 255, 255, 0.08);
+  --glass-2-blur:   12px;
+
+  --glass-3-bg:     rgba(46, 51, 71, 0.5);   /* tooltips/popovers */
+  --glass-3-border: rgba(255, 255, 255, 0.12);
+  --glass-3-blur:   24px;
+
+  /* ─── Typography ─── */
+  --font-display:   'Cormorant Garamond', serif;
+  --font-ui:        'DM Sans', sans-serif;
+  --font-mono:      'JetBrains Mono', monospace;
+
+  /* Fluid type scale */
+  --text-hero:    clamp(3.25rem, 7.5vw + 0.5rem, 8rem);
+  --text-h1:      clamp(2.25rem, 4vw + 0.5rem, 4.5rem);
+  --text-h2:      clamp(1.75rem, 3vw + 0.25rem, 3rem);
+  --text-h3:      clamp(1.25rem, 2vw + 0.25rem, 1.875rem);
+  --text-lead:    clamp(1rem, 1.5vw + 0.125rem, 1.25rem);
+  --text-body:    clamp(0.875rem, 1vw + 0.125rem, 1rem);
+  --text-caption: clamp(0.75rem, 0.8vw + 0.1rem, 0.875rem);
+
+  /* ─── Spacing ─── */
+  --section-py:   clamp(4rem, 10vh, 8rem);
+  --section-px:   clamp(1.25rem, 5vw, 5rem);
+  --card-radius:  16px;
+  --card-radius-lg: 22px;
+
+  /* ─── Motion ─── */
+  --ease-expo-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-expo-in:   cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-spring:    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-editorial: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --dur-fast:   200ms;
+  --dur-mid:    400ms;
+  --dur-slow:   700ms;
+  --dur-cinema: 1200ms;
+}
+
+/* ─── REDUCE MOTION ──────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast:   0ms;
+    --dur-mid:    0ms;
+    --dur-slow:   0ms;
+    --dur-cinema: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── RESET & BASE ───────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  color: var(--c-mist);
+  background-color: var(--c-ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ─── GRAIN OVERLAY (subtle — performant via pseudo-element) ─────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  opacity: 0.022;
+  pointer-events: none;
+  z-index: 9999;
+  animation: grain 4s steps(1) infinite;
+  will-change: transform;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0) }
+  10%       { transform: translate(-2%, -3%) }
+  30%       { transform: translate(3%, -1%) }
+  50%       { transform: translate(-1%, 2%) }
+  70%       { transform: translate(2%, 1%) }
+  90%       { transform: translate(-3%, 2%) }
+}
+
+/* ─── GLASS UTILITIES ────────────────────────────────────────────── */
+.glass-1 {
+  background: var(--glass-1-bg);
+  backdrop-filter: blur(var(--glass-1-blur));
+  -webkit-backdrop-filter: blur(var(--glass-1-blur));
+  border: 1px solid var(--glass-1-border);
+}
+
+.glass-2 {
+  background: var(--glass-2-bg);
+  backdrop-filter: blur(var(--glass-2-blur));
+  -webkit-backdrop-filter: blur(var(--glass-2-blur));
+  border: 1px solid var(--glass-2-border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.glass-3 {
+  background: var(--glass-3-bg);
+  backdrop-filter: blur(var(--glass-3-blur));
+  -webkit-backdrop-filter: blur(var(--glass-3-blur));
+  border: 1px solid var(--glass-3-border);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.06), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* ─── MOBILE GLASS (reduce blur on mobile) ───────────────────────── */
+@media (max-width: 768px) {
+  .glass-2 {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .glass-3 {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+/* ─── TYPOGRAPHY UTILITIES ───────────────────────────────────────── */
+.display { font-family: var(--font-display); }
+.ui      { font-family: var(--font-ui); }
+.mono    { font-family: var(--font-mono); }
+
+/* Cinematic headline — editorial magazine quality */
+.text-cinema {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--c-white);
+}
+
+.text-cinema em {
+  font-style: italic;
+  color: var(--c-lavender);
+}
+
+.text-label {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-silver);
+}
+
+/* ─── GRADIENT UTILITIES ─────────────────────────────────────────── */
+.gradient-brand {
+  background: linear-gradient(135deg, var(--c-frost) 0%, var(--c-lilac) 50%, var(--c-signal) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-subtle {
+  background: linear-gradient(180deg,
+    rgba(168, 200, 220, 0.08) 0%,
+    rgba(139, 127, 168, 0.04) 100%
+  );
+}
+
+/* ─── SHIMMER EFFECT ─────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 40%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 60%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center }
+  100% { background-position:  200% center }
+}
+
+/* ─── LIVE INDICATOR ─────────────────────────────────────────────── */
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-aurora);
+  box-shadow: 0 0 0 0 rgba(168, 212, 200, 0.4);
+  animation: live-pulse 2s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(168, 212, 200, 0.4) }
+  70%  { box-shadow: 0 0 0 6px rgba(168, 212, 200, 0) }
+  100% { box-shadow: 0 0 0 0 rgba(168, 212, 200, 0) }
+}
+
+/* ─── SCROLL REVEAL (JS adds .is-revealed) ───────────────────────── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--dur-slow) var(--ease-expo-out),
+    transform var(--dur-slow) var(--ease-expo-out);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal][data-delay="1"] { transition-delay: 100ms }
+[data-reveal][data-delay="2"] { transition-delay: 200ms }
+[data-reveal][data-delay="3"] { transition-delay: 300ms }
+[data-reveal][data-delay="4"] { transition-delay: 450ms }
+[data-reveal][data-delay="5"] { transition-delay: 600ms }
+
+/* ─── FOCUS STYLES ───────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--c-frost);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── SCROLLBAR ──────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px }
+::-webkit-scrollbar-track { background: var(--c-void) }
+::-webkit-scrollbar-thumb {
+  background: var(--c-stone);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--c-pewter) }
+
+/* ─── SELECTION ──────────────────────────────────────────────────── */
+::selection {
+  background: rgba(139, 127, 168, 0.3);
+  color: var(--c-white);
+}
