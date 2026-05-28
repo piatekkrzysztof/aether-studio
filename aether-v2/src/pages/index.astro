@@ -1,0 +1,572 @@
+---
+import BaseLayout       from '../layouts/BaseLayout.astro';
+import Navigation       from '../components/layout/Navigation.astro';
+import Hero             from '../components/bento/Hero.astro';
+import PromptDemo       from '../components/islands/PromptDemo.tsx';
+import FAQAccordion     from '../components/islands/FAQAccordion.vue';
+---
+
+<BaseLayout>
+<Navigation slot="nav"/>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  HERO                                                       -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<Hero/>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  TECH STACK STRIP  (portfolio requirement — visible stack) -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="stack-strip" style="border-top:1px solid rgba(46,51,71,.3);border-bottom:1px solid rgba(46,51,71,.3);padding:20px 0;overflow:hidden;">
+  <div class="section-wrap" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <span class="label" style="opacity:.5;white-space:nowrap;">Powered by</span>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+      {[
+        { name:'Astro 4',     color:'#FF7E33', bg:'rgba(255,126,51,.08)', border:'rgba(255,126,51,.2)',  desc:'SSG + Islands' },
+        { name:'Tailwind CSS',color:'#38BDF8', bg:'rgba(56,189,248,.08)', border:'rgba(56,189,248,.2)',  desc:'Utility CSS' },
+        { name:'GSAP',        color:'#88CE02', bg:'rgba(136,206,2,.08)',  border:'rgba(136,206,2,.2)',   desc:'ScrollTrigger' },
+        { name:'Motion.js',   color:'#A8C8DC', bg:'rgba(168,200,220,.08)',border:'rgba(168,200,220,.2)', desc:'Scroll Animations' },
+        { name:'React 18',    color:'#61DAFB', bg:'rgba(97,218,251,.08)', border:'rgba(97,218,251,.2)',  desc:'Interactive Island' },
+        { name:'Vue 3',       color:'#42B883', bg:'rgba(66,184,131,.08)', border:'rgba(66,184,131,.2)',  desc:'FAQ Island' },
+      ].map(s=>(
+        <div style={`display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:${s.bg};border:1px solid ${s.border};`}>
+          <span style={`font-size:.75rem;font-weight:600;color:${s.color};font-family:'DM Sans',sans-serif;`}>{s.name}</span>
+          <span style="width:1px;height:10px;background:rgba(255,255,255,.1);"></span>
+          <span style="font-size:.6875rem;color:var(--c-pewter);font-family:'JetBrains Mono',monospace;">{s.desc}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  WHAT IT GENERATES  (Motion.js scroll reveals)            -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="generates" class="section-py section-divider">
+  <div class="section-wrap">
+    <div class="eyebrow-row" data-reveal>
+      <div class="eyebrow-line"></div>
+      <span class="label">What Aether Generates</span>
+      <span class="island-badge motion">〜 Motion.js</span>
+    </div>
+    <h2 class="display" data-reveal data-d="1"
+      style="font-size:var(--h2-size);font-weight:300;line-height:1.05;letter-spacing:-.03em;color:var(--c-pearl);max-width:32rem;margin-bottom:1.25rem;">
+      Every asset a brand needs,<br>
+      <em style="font-style:italic;color:var(--c-lavender);">in one session.</em>
+    </h2>
+    <p data-reveal data-d="2" style="color:var(--c-silver);font-size:1rem;font-weight:300;line-height:1.7;max-width:28rem;margin-bottom:3.5rem;">
+      Aether generates complete brand systems — not just logos. From strategy-aligned moodboards to export-ready asset libraries.
+    </p>
+
+    <!-- Animated stat counters -->
+    <div data-reveal data-d="2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:3.5rem;" id="stat-counters">
+      {[
+        { end:2400, suffix:'+', label:'Brand kits generated' },
+        { end:94,   suffix:'%', label:'Client approval rate' },
+        { end:3,    suffix:'min', label:'Time to first output' },
+        { end:48,   suffix:'h',  label:'Support response time' },
+      ].map((s,i)=>(
+        <div class="g2" style="border-radius:16px;padding:24px 20px;" data-counter={s.end} data-suffix={s.suffix}>
+          <div class="display counter-val" style="font-size:2.25rem;font-weight:300;color:var(--c-pearl);letter-spacing:-.03em;">0{s.suffix}</div>
+          <div style="font-size:.75rem;color:var(--c-pewter);margin-top:6px;">{s.label}</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Capability grid -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">
+      {[
+        { icon:'◈', t:'Visual Identity',  d:'Logo system, mark, wordmark, sub-marks and usage rules.' },
+        { icon:'◉', t:'Brand Palette',    d:'Colour theory–driven palettes with accessibility grades.' },
+        { icon:'◐', t:'Type Systems',     d:'Display and interface font pairings with scale hierarchy.' },
+        { icon:'◑', t:'Moodboards',       d:'12–24 curated reference images, art-directed per brief.' },
+        { icon:'◒', t:'Campaign Assets',  d:'Social, OOH and editorial layouts ready to export.' },
+        { icon:'◓', t:'Copy Directions',  d:'Tone of voice guidelines with example headlines and taglines.' },
+        { icon:'▣', t:'Motion Language',  d:'Micro-interaction principles and easing specifications.' },
+        { icon:'◌', t:'Brand Deck',       d:'Presentation-ready PDF brand book, auto-generated.' },
+      ].map(c=>(
+        <article class="g2 cap-card" data-reveal style="border-radius:16px;padding:22px;transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s;cursor:default;">
+          <div style="font-size:1.25rem;color:var(--c-lilac);margin-bottom:14px;" aria-hidden="true">{c.icon}</div>
+          <h3 style="font-size:.875rem;font-weight:500;color:var(--c-pearl);margin-bottom:8px;">{c.t}</h3>
+          <p style="font-size:.78125rem;color:var(--c-silver);font-weight:300;line-height:1.6;">{c.d}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  PROMPT → BRAND DEMO  (React Island)                       -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="demo" class="section-py section-divider">
+  <div class="section-wrap">
+    <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(2rem,5vw,5rem);align-items:start;" id="demo-grid">
+
+      <!-- Left: explain -->
+      <div style="position:sticky;top:100px;">
+        <div class="eyebrow-row" data-reveal>
+          <div class="eyebrow-line"></div>
+          <span class="label">Live Demo</span>
+          <span class="island-badge react">⚛ React Island · client:visible</span>
+        </div>
+        <h2 class="display" data-reveal data-d="1"
+          style="font-size:var(--h2-size);font-weight:300;line-height:1.05;letter-spacing:-.03em;color:var(--c-pearl);margin-bottom:1.5rem;">
+          Prompt.<br>
+          <em style="font-style:italic;color:var(--c-lavender);">Generate.</em><br>
+          Refine.
+        </h2>
+        <p data-reveal data-d="2" style="color:var(--c-silver);font-size:1rem;font-weight:300;line-height:1.7;margin-bottom:2rem;">
+          Type a brand brief — as short or detailed as you like — and watch Aether build a complete identity system in under three minutes.
+        </p>
+        <div data-reveal data-d="3" style="display:flex;flex-direction:column;gap:10px;">
+          {['Multi-stage AI pipeline','Unique per generation','Export-ready formats','Iterate with follow-ups'].map(f=>(
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:5px;height:5px;border-radius:50%;background:var(--c-aurora);flex-shrink:0;"></div>
+              <span style="font-size:.9rem;color:var(--c-silver);font-weight:300;">{f}</span>
+            </div>
+          ))}
+        </div>
+        <div data-reveal data-d="4" style="margin-top:2.5rem;padding:16px 20px;border-radius:14px;background:rgba(19,23,32,.5);border:1px solid rgba(46,51,71,.5);">
+          <div class="label" style="margin-bottom:8px;">Islands Architecture</div>
+          <p style="font-size:.8125rem;color:var(--c-pewter);font-weight:300;line-height:1.65;">
+            This interactive demo is a <strong style="color:var(--c-silver);font-weight:500;">React island</strong> hydrated with <code style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:#61DAFB;background:rgba(97,218,251,.08);padding:2px 6px;border-radius:4px;">client:visible</code> — zero JS ships until you scroll here.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: React island -->
+      <div data-reveal>
+        <PromptDemo client:visible/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  GALLERY  (GSAP horizontal scroll)                         -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="gallery" class="section-py section-divider">
+  <div class="section-wrap">
+    <div class="eyebrow-row" data-reveal>
+      <div class="eyebrow-line"></div>
+      <span class="label">Selected Outputs</span>
+      <span class="island-badge gsap">⚡ GSAP Horizontal Scroll</span>
+    </div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem;">
+      <h2 class="display" data-reveal data-d="1"
+        style="font-size:var(--h2-size);font-weight:300;line-height:1.05;letter-spacing:-.03em;color:var(--c-pearl);">
+        Recent work from<br><em style="font-style:italic;color:var(--c-lavender);">the lab.</em>
+      </h2>
+      <p data-reveal data-d="2" style="color:var(--c-silver);font-size:.9rem;font-weight:300;max-width:22rem;line-height:1.65;">
+        Every output is generated uniquely. These are real brand systems built in Aether sessions.
+      </p>
+    </div>
+  </div>
+
+  <!-- Horizontal scroll container (GSAP pins this) -->
+  <div id="gallery-outer" style="overflow:hidden;">
+    <div id="gallery-track" style="display:flex;gap:16px;padding:0 clamp(1.25rem,4vw,3rem) 2rem;width:max-content;">
+      {[
+        { name:'Nuvelo',  industry:'Wellness',        palette:['#D4CEEA','#8B7FA8','#A8D4C8','#2E3347','#F2F4F8'], tag:'Biophilic luxury' },
+        { name:'Altara',  industry:'Skincare',        palette:['#C8B89A','#8B7355','#E8E0D4','#3D3228','#F5F0EA'], tag:'Editorial minimalism' },
+        { name:'Vaultis', industry:'FinTech',         palette:['#0D1B3E','#1E4FD8','#C4D0F5','#F0F4FF','#D4A843'], tag:'Structural precision' },
+        { name:'Forma',   industry:'Creative Agency', palette:['#0A0A0A','#E8D400','#CC3300','#F5F5F0','#6B6B6B'], tag:'Brutalist editorial' },
+        { name:'Hesta',   industry:'Organic Food',    palette:['#4A6741','#C4A25A','#8B5A2B','#F2EBD9','#2C3E1F'], tag:'Warm + earthy' },
+        { name:'Locus',   industry:'Architecture',    palette:['#2A2A2A','#C8B89A','#E8E4DC','#5C5C5C','#F5F3EE'], tag:'Material honesty' },
+      ].map((item,i)=>(
+        <div class="g2 gallery-card" style="width:300px;flex-shrink:0;border-radius:20px;overflow:hidden;padding:0;">
+          <!-- Colour blocks -->
+          <div style="height:140px;display:flex;">
+            {item.palette.slice(0,3).map((c,j)=>(
+              <div style={`flex:${j===0?2:1};background:${c};transition:flex .4s;`}
+                onmouseover={`this.style.flex='3'`} onmouseout={`this.style.flex='${j===0?2:1}'`}></div>
+            ))}
+          </div>
+          <!-- Card content -->
+          <div style="padding:20px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+              <span class="label">{item.industry}</span>
+              <span style="font-size:.6875rem;color:var(--c-pewter);font-style:italic;">{item.tag}</span>
+            </div>
+            <div class="display" style="font-size:1.75rem;font-weight:300;color:var(--c-pearl);letter-spacing:-.03em;margin-bottom:14px;">{item.name}</div>
+            <!-- Mini palette row -->
+            <div style="display:flex;gap:6px;">
+              {item.palette.map(c=>(
+                <div style={`width:24px;height:24px;border-radius:6px;background:${c};box-shadow:0 0 0 1px rgba(255,255,255,.08);`}></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Drag hint -->
+  <div class="section-wrap" style="margin-top:1rem;">
+    <div style="display:flex;align-items:center;gap:10px;" data-reveal>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M10 5l3 3-3 3" stroke="#4A5068" stroke-width="1.25" stroke-linecap="round"/></svg>
+      <span class="label" style="opacity:.5;">Drag to explore</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  WORKFLOW  (GSAP ScrollTrigger stagger)                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="workflow" class="section-py section-divider">
+  <div class="section-wrap">
+    <div class="eyebrow-row" data-reveal>
+      <div class="eyebrow-line"></div>
+      <span class="label">How It Works</span>
+      <span class="island-badge gsap">⚡ GSAP ScrollTrigger</span>
+    </div>
+    <h2 class="display" data-reveal data-d="1"
+      style="font-size:var(--h2-size);font-weight:300;line-height:1.05;letter-spacing:-.03em;color:var(--c-pearl);max-width:28rem;margin-bottom:4rem;">
+      Prompt to brand<br><em style="font-style:italic;color:var(--c-lavender);">in three steps.</em>
+    </h2>
+
+    <div id="workflow-steps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+      {[
+        { n:'01', t:'Describe your brand', d:'Write a prompt — as brief or detailed as you like. Aether understands industry, aesthetic direction, competitor landscape and target audience context.', accent:'var(--c-frost)' },
+        { n:'02', t:'AI builds the system', d:'In minutes you receive a complete identity — logo concepts, palettes, type pairings, moodboard references and layout templates, all cohesive.', accent:'var(--c-lilac)' },
+        { n:'03', t:'Refine and export', d:'Iterate with follow-up prompts, select your preferred directions, and export print-ready and digital-ready files in one click.', accent:'var(--c-signal)' },
+      ].map((s,i)=>(
+        <div class="g2 workflow-step" style={`border-radius:20px;padding:28px;position:relative;overflow:hidden;opacity:0;transform:translateY(40px);`} data-step={i}>
+          <div style={`position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,${s.accent},transparent);opacity:.7;`} aria-hidden="true"></div>
+          <div class="display" style={`font-size:3.5rem;font-weight:300;color:${s.accent};opacity:.2;line-height:1;margin-bottom:1.25rem;`} aria-hidden="true">{s.n}</div>
+          <h3 style="font-size:1rem;font-weight:500;color:var(--c-pearl);margin-bottom:10px;">{s.t}</h3>
+          <p style="font-size:.875rem;color:var(--c-silver);font-weight:300;line-height:1.7;">{s.d}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  PRICING / BRAND TIERS                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="pricing" class="section-py section-divider">
+  <div class="section-wrap">
+    <div class="eyebrow-row" data-reveal>
+      <div class="eyebrow-line"></div>
+      <span class="label">Brand Tiers</span>
+    </div>
+    <h2 class="display" data-reveal data-d="1"
+      style="font-size:var(--h2-size);font-weight:300;line-height:1.05;letter-spacing:-.03em;color:var(--c-pearl);max-width:24rem;margin-bottom:4rem;">
+      One platform,<br><em style="font-style:italic;color:var(--c-lavender);">three depths.</em>
+    </h2>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+      {[
+        {
+          tier:'Seed', price:'€290', period:'per project',
+          desc:'For founders and solo creatives who need a professional identity fast.',
+          features:['Logo system (3 concepts)','Full colour palette + usage','Type pairing + scale','8-page brand PDF','SVG + PNG exports','2 revision rounds'],
+          featured:false, cta:'Start with Seed',
+        },
+        {
+          tier:'Studio', price:'€890', period:'per project',
+          desc:'For agencies and studios delivering client-facing brand work.',
+          features:['Everything in Seed','Moodboard (16 references)','Campaign asset templates','Tone of voice guidelines','Motion language spec','White-label exports','Unlimited revisions'],
+          featured:true, cta:'Book Studio Session',
+        },
+        {
+          tier:'Enterprise', price:'Custom', period:'annual contract',
+          desc:'For in-house teams and large studios with ongoing brand needs.',
+          features:['Everything in Studio','API access','Team seats (up to 20)','Priority queue','Custom model fine-tuning','Dedicated account manager','SLA guarantee'],
+          featured:false, cta:'Talk to Sales',
+        },
+      ].map(p=>(
+        <div data-reveal class={`g2 pricing-card`} style={`border-radius:22px;padding:32px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:1.5rem;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s;${p.featured?'border-color:rgba(139,127,168,.35);box-shadow:0 0 60px rgba(139,127,168,.12);':''}`}>
+          {p.featured && <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c-frost),var(--c-lilac),var(--c-signal));"></div>}
+          {p.featured && <div style="position:absolute;top:16px;right:20px;padding:4px 12px;border-radius:999px;font-size:.6875rem;font-weight:500;color:var(--c-lavender);background:rgba(139,127,168,.12);border:1px solid rgba(139,127,168,.25);">Most Popular</div>}
+          <div>
+            <div class="label" style="margin-bottom:12px;">{p.tier}</div>
+            <div style="display:flex;align-items:baseline;gap:8px;">
+              <span class="display" style="font-size:2.5rem;font-weight:300;color:var(--c-pearl);letter-spacing:-.04em;">{p.price}</span>
+              <span style="font-size:.8125rem;color:var(--c-pewter);">{p.period}</span>
+            </div>
+            <p style="font-size:.875rem;color:var(--c-silver);font-weight:300;line-height:1.65;margin-top:12px;">{p.desc}</p>
+          </div>
+          <div style="flex:1;">
+            {p.features.map(f=>(
+              <div style="display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid rgba(46,51,71,.3);">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="margin-top:2px;flex-shrink:0;" aria-hidden="true"><path d="M2.5 7l3 3 6-6" stroke="#A8D4C8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span style="font-size:.875rem;color:var(--c-mist);font-weight:300;">{f}</span>
+              </div>
+            ))}
+          </div>
+          <a href="#contact" class={p.featured ? 'btn-primary' : 'btn-ghost'} style="text-align:center;justify-content:center;">{p.cta}</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  TESTIMONIALS  (editorial quotes)                          -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="testimonials" class="section-py section-divider">
+  <div class="section-wrap">
+    <div class="eyebrow-row" data-reveal>
+      <div class="eyebrow-line"></div>
+      <span class="label">From Clients</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:1rem;">
+      {[
+        { q:'Aether compressed a week of concepting into a single morning. The output quality was genuinely surprising — not template-feeling, actually strategic.', name:'Maya R.', role:'Brand Director, Arca Studio', co:'Arca Studio' },
+        { q:'We\'ve used it on six client projects. It\'s become the starting point for every pitch — we\'re faster, and the ideas are richer than what we\'d start from cold.', name:'Tom K.', role:'Creative Partner, Mäkinen & Co.', co:'Mäkinen & Co' },
+        { q:'The type system output alone saved us two days of research. Every font pairing was justified, not just aesthetic — that\'s what sold it to the client.', name:'Silvia M.', role:'Head of Design, Foundry Berlin', co:'Foundry Berlin' },
+      ].map(t=>(
+        <blockquote data-reveal class="g2" style="border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1875rem;font-weight:400;color:var(--c-pearl);line-height:1.55;font-style:italic;">
+            "{t.q}"
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding-top:1rem;border-top:1px solid rgba(46,51,71,.4);">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--c-lilac),var(--c-frost));display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;color:var(--c-void);flex-shrink:0;">
+              {t.name.split(' ').map(n=>n[0]).join('')}
+            </div>
+            <div>
+              <div style="font-size:.875rem;font-weight:500;color:var(--c-pearl);">{t.name}</div>
+              <div style="font-size:.75rem;color:var(--c-pewter);margin-top:2px;">{t.role}</div>
+            </div>
+          </div>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  FAQ  (Vue Island)                                         -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="faq" class="section-py section-divider">
+  <div class="section-wrap">
+    <div style="display:grid;grid-template-columns:1fr 1.8fr;gap:clamp(2rem,5vw,5rem);align-items:start;" id="faq-grid">
+      <div style="position:sticky;top:100px;">
+        <div class="eyebrow-row" data-reveal>
+          <div class="eyebrow-line"></div>
+          <span class="label">FAQ</span>
+          <span class="island-badge vue">✦ Vue 3 Island · client:visible</span>
+        </div>
+        <h2 class="display" data-reveal data-d="1"
+          style="font-size:var(--h2-size);font-weight:300;line-height:1.05;letter-spacing:-.03em;color:var(--c-pearl);margin-bottom:1.5rem;">
+          Common<br><em style="font-style:italic;color:var(--c-lavender);">questions.</em>
+        </h2>
+        <p data-reveal data-d="2" style="color:var(--c-silver);font-size:.9375rem;font-weight:300;line-height:1.7;margin-bottom:2rem;">
+          Can't find what you're looking for?
+        </p>
+        <a href="#contact" class="btn-ghost" data-reveal data-d="3" style="display:inline-flex;">
+          Ask us directly
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div data-reveal data-d="4" style="margin-top:2.5rem;padding:16px 20px;border-radius:14px;background:rgba(19,23,32,.5);border:1px solid rgba(46,51,71,.5);">
+          <div class="label" style="color:var(--c-aurora);margin-bottom:8px;">✦ Vue Island</div>
+          <p style="font-size:.8125rem;color:var(--c-pewter);font-weight:300;line-height:1.65;">
+            Accordion powered by <strong style="color:var(--c-silver);font-weight:500;">Vue 3 Composition API</strong> with native <code style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:#42B883;background:rgba(66,184,131,.08);padding:2px 6px;border-radius:4px;">&lt;Transition&gt;</code> for smooth expand/collapse — zero external animation deps.
+          </p>
+        </div>
+      </div>
+      <div data-reveal>
+        <FAQAccordion client:visible/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  CONTACT / BOOK                                            -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="contact" class="section-py section-divider">
+  <div class="section-wrap">
+    <div style="max-width:680px;margin:0 auto;text-align:center;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:1.5rem;" data-reveal>
+        <div class="live-dot" aria-hidden="true"></div>
+        <span class="label">Currently Accepting Clients</span>
+      </div>
+      <h2 class="display" data-reveal data-d="1"
+        style="font-size:var(--h1-size);font-weight:300;line-height:1;letter-spacing:-.04em;color:var(--c-white);margin-bottom:1.5rem;">
+        Ready to build<br><em style="font-style:italic;color:var(--c-lavender);">your brand?</em>
+      </h2>
+      <p data-reveal data-d="2" style="color:var(--c-silver);font-size:1rem;font-weight:300;line-height:1.7;margin-bottom:2.5rem;max-width:26rem;margin-left:auto;margin-right:auto;">
+        Book a free 30-minute discovery session. We'll scope your brand challenge and show you what Aether can generate for your specific context.
+      </p>
+
+      <!-- Contact form -->
+      <form id="contact-form" data-reveal data-d="3" style="display:flex;flex-direction:column;gap:12px;margin-bottom:2rem;text-align:left;" onsubmit="handleForm(event)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <label for="f-name" style="display:block;font-size:.75rem;color:var(--c-pewter);margin-bottom:6px;letter-spacing:.04em;">Your name</label>
+            <input id="f-name" type="text" required placeholder="Studio or full name"
+              style="width:100%;padding:12px 16px;border-radius:12px;background:rgba(13,16,23,.7);border:1px solid rgba(46,51,71,.8);color:var(--c-pearl);font-family:'DM Sans',sans-serif;font-size:.9375rem;outline:none;transition:border-color .2s;"
+              onfocus="this.style.borderColor='rgba(139,127,168,.5)'" onblur="this.style.borderColor='rgba(46,51,71,.8)'"/>
+          </div>
+          <div>
+            <label for="f-email" style="display:block;font-size:.75rem;color:var(--c-pewter);margin-bottom:6px;letter-spacing:.04em;">Email</label>
+            <input id="f-email" type="email" required placeholder="you@studio.com"
+              style="width:100%;padding:12px 16px;border-radius:12px;background:rgba(13,16,23,.7);border:1px solid rgba(46,51,71,.8);color:var(--c-pearl);font-family:'DM Sans',sans-serif;font-size:.9375rem;outline:none;transition:border-color .2s;"
+              onfocus="this.style.borderColor='rgba(139,127,168,.5)'" onblur="this.style.borderColor='rgba(46,51,71,.8)'"/>
+          </div>
+        </div>
+        <div>
+          <label for="f-brief" style="display:block;font-size:.75rem;color:var(--c-pewter);margin-bottom:6px;letter-spacing:.04em;">Tell us about your brand challenge</label>
+          <textarea id="f-brief" rows="4" placeholder="Industry, target audience, timeline, what you've already tried…"
+            style="width:100%;padding:12px 16px;border-radius:12px;background:rgba(13,16,23,.7);border:1px solid rgba(46,51,71,.8);color:var(--c-pearl);font-family:'DM Sans',sans-serif;font-size:.9375rem;outline:none;resize:vertical;transition:border-color .2s;"
+            onfocus="this.style.borderColor='rgba(139,127,168,.5)'" onblur="this.style.borderColor='rgba(46,51,71,.8)'"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="align-self:center;margin-top:8px;" id="submit-btn">
+          Book a Session
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M10 5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+
+      <!-- Success state (hidden) -->
+      <div id="form-success" style="display:none;padding:28px;border-radius:16px;background:rgba(168,212,200,.06);border:1px solid rgba(168,212,200,.2);text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:10px;">✓</div>
+        <div style="font-size:1rem;font-weight:500;color:var(--c-pearl);margin-bottom:8px;">Session request sent!</div>
+        <div style="font-size:.875rem;color:var(--c-silver);font-weight:300;">We'll reply within 48 hours with available slots.</div>
+      </div>
+
+      <p data-reveal data-d="4" style="font-size:.8125rem;color:var(--c-pewter);">
+        Or email directly: <a href="mailto:hello@aetherstudio.ai" style="color:var(--c-frost);text-decoration:none;">hello@aetherstudio.ai</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  FOOTER                                                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<footer slot="footer" style="border-top:1px solid rgba(46,51,71,.35);padding:2.5rem 0;">
+  <div class="section-wrap" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <svg width="20" height="20" viewBox="0 0 28 28" fill="none"><defs><linearGradient id="flg" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#A8C8DC"/><stop offset="55%" stop-color="#8B7FA8"/><stop offset="100%" stop-color="#C8A8D4"/></linearGradient></defs><path d="M14 3L24 24H19L14 13L9 24H4Z" fill="url(#flg)" opacity=".8"/></svg>
+      <span style="font-size:.8125rem;color:var(--c-pewter);">Aether Studio © 2025</span>
+    </div>
+    <div style="display:flex;gap:2rem;">
+      {[['#generates','What We Build'],['#demo','Demo'],['#pricing','Pricing'],['#contact','Contact']].map(([h,l])=>(
+        <a href={h} style="font-size:.8125rem;color:var(--c-pewter);text-decoration:none;transition:color .2s;"
+          onmouseover="this.style.color='var(--c-silver)'" onmouseout="this.style.color='var(--c-pewter)'">{l}</a>
+      ))}
+    </div>
+    <div style="display:flex;gap:8px;">
+      <span class="island-badge gsap" style="font-size:.5625rem;">GSAP</span>
+      <span class="island-badge react" style="font-size:.5625rem;">React</span>
+      <span class="island-badge vue" style="font-size:.5625rem;">Vue</span>
+      <span class="island-badge motion" style="font-size:.5625rem;">Motion</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  GLOBAL SCRIPTS: GSAP ScrollTrigger + interactions         -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { Draggable } from 'gsap/Draggable';
+  gsap.registerPlugin(ScrollTrigger, Draggable);
+
+  // ── 1. WORKFLOW CARDS: GSAP ScrollTrigger stagger ──────────────
+  const steps = document.querySelectorAll<HTMLElement>('.workflow-step');
+  if (steps.length) {
+    gsap.to(steps, {
+      opacity: 1, y: 0, duration: 0.8,
+      stagger: 0.18,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#workflow-steps',
+        start: 'top 75%',
+        end: 'bottom 40%',
+        toggleActions: 'play none none none',
+      },
+    });
+  }
+
+  // ── 2. STAT COUNTERS: animate numbers on scroll ─────────────────
+  document.querySelectorAll<HTMLElement>('[data-counter]').forEach(el => {
+    const end    = parseInt(el.dataset.counter || '0');
+    const suffix = el.dataset.suffix || '';
+    const display = el.querySelector<HTMLElement>('.counter-val');
+    if (!display) return;
+
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 80%',
+      onEnter: () => {
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: end, duration: 1.6, ease: 'power2.out',
+          onUpdate: () => { display.textContent = Math.round(obj.val) + suffix; },
+        });
+      },
+    });
+  });
+
+  // ── 3. GALLERY: draggable + momentum scroll ──────────────────────
+  const track = document.getElementById('gallery-track');
+  if (track) {
+    Draggable.create(track, {
+      type: 'x',
+      bounds: { minX: -(track.scrollWidth - window.innerWidth + 96), maxX: 0 },
+      inertia: true,
+      cursor: 'grab',
+      activeCursor: 'grabbing',
+      edgeResistance: 0.85,
+    });
+  }
+
+  // ── 4. GALLERY CARDS hover (Motion-style with GSAP) ─────────────
+  document.querySelectorAll<HTMLElement>('.gallery-card').forEach(card => {
+    card.addEventListener('mouseenter', () => gsap.to(card, { y: -4, scale: 1.01, duration: .3, ease: 'power2.out' }));
+    card.addEventListener('mouseleave', () => gsap.to(card, { y: 0, scale: 1, duration: .4, ease: 'power3.out' }));
+  });
+
+  // ── 5. CAP CARDS hover ──────────────────────────────────────────
+  document.querySelectorAll<HTMLElement>('.cap-card').forEach(card => {
+    card.addEventListener('mouseenter', () => gsap.to(card, { y: -3, duration: .3, ease: 'power2.out' }));
+    card.addEventListener('mouseleave', () => gsap.to(card, { y: 0, duration: .4, ease: 'power3.out' }));
+  });
+
+  // ── 6. PRICING CARDS hover ──────────────────────────────────────
+  document.querySelectorAll<HTMLElement>('.pricing-card').forEach(card => {
+    card.addEventListener('mouseenter', () => gsap.to(card, { y: -4, duration: .3, ease: 'power2.out' }));
+    card.addEventListener('mouseleave', () => gsap.to(card, { y: 0, duration: .4, ease: 'power3.out' }));
+  });
+
+  // ── 7. SECTION HEADING scroll reveals via GSAP ──────────────────
+  document.querySelectorAll<HTMLElement>('.display[data-reveal]').forEach(el => {
+    gsap.from(el, {
+      y: 40, opacity: 0, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
+    });
+  });
+</script>
+
+<script>
+  // Form submit handler (plain JS)
+  function handleForm(e: Event) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn')!;
+    const form = document.getElementById('contact-form')!;
+    const success = document.getElementById('form-success')!;
+    btn.textContent = 'Sending…';
+    setTimeout(() => {
+      form.style.display = 'none';
+      success.style.display = 'block';
+    }, 1200);
+  }
+  (window as any).handleForm = handleForm;
+</script>
+
+<style>
+  @media (max-width: 900px) {
+    #demo-grid  { grid-template-columns: 1fr !important; }
+    #faq-grid   { grid-template-columns: 1fr !important; }
+    #demo-grid > div:first-child,
+    #faq-grid > div:first-child { position: static !important; top: auto !important; }
+  }
+  @media (max-width: 640px) {
+    #contact-form > div:first-child { grid-template-columns: 1fr !important; }
+  }
+</style>

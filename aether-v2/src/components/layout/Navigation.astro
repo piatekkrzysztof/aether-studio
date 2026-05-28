@@ -1,0 +1,140 @@
+---
+// Navigation.astro
+---
+<header id="site-nav" role="banner" style="position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,transform .5s cubic-bezier(.16,1,.3,1),box-shadow .4s;">
+  <div style="max-width:1400px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem);height:72px;display:flex;align-items:center;justify-content:space-between;">
+
+    <!-- Logo -->
+    <a href="#hero" class="nav-logo" aria-label="Aether Studio — top of page" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <defs><linearGradient id="nlg" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#A8C8DC"/><stop offset="55%" stop-color="#8B7FA8"/><stop offset="100%" stop-color="#C8A8D4"/></linearGradient></defs>
+        <path d="M14 3L24 24H19L14 13L9 24H4Z" fill="url(#nlg)" opacity=".9"/>
+        <line x1="7" y1="17.5" x2="21" y2="17.5" stroke="url(#nlg)" stroke-width="1.5" opacity=".45"/>
+      </svg>
+      <span style="font-family:'Cormorant Garamond',serif;font-size:1.0625rem;font-weight:500;color:var(--c-pearl);letter-spacing:-.01em;">
+        Aether<span style="color:var(--c-silver);font-weight:300;"> Studio</span>
+      </span>
+    </a>
+
+    <!-- Desktop links -->
+    <nav aria-label="Main navigation" id="nav-links" style="display:flex;gap:0;list-style:none;">
+      {[
+        ['What We Build','#generates'],
+        ['Demo','#demo'],
+        ['Gallery','#gallery'],
+        ['Pricing','#pricing'],
+      ].map(([label, href]) => (
+        <a href={href} class="nav-link"
+          style="display:block;padding:8px 16px;font-size:.875rem;color:var(--c-silver);text-decoration:none;border-radius:10px;transition:color .2s,background .2s;">
+          {label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Right -->
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div id="nav-status" style="display:flex;align-items:center;gap:8px;">
+        <div class="live-dot" aria-hidden="true"></div>
+        <span class="label">Accepting clients</span>
+      </div>
+      <a href="#contact" class="btn-ghost" style="padding:9px 20px;border-radius:12px;font-size:.875rem;">
+        Book a Session
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <!-- Mobile hamburger -->
+      <button id="mob-btn" aria-label="Open menu" aria-expanded="false" style="display:none;background:none;border:none;cursor:pointer;color:var(--c-silver);padding:6px;">
+        <svg id="ico-open" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 7h16M3 11h16M3 15h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg id="ico-close" width="22" height="22" viewBox="0 0 22 22" fill="none" style="display:none;"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div id="mob-menu" style="display:none;border-top:1px solid rgba(46,51,71,.3);" role="dialog" aria-label="Navigation" aria-modal="true">
+    <div style="max-width:1400px;margin:0 auto;padding:1rem clamp(1.25rem,4vw,3rem);display:flex;flex-direction:column;gap:4px;">
+      {[
+        ['What We Build','#generates'],['Demo','#demo'],['Gallery','#gallery'],
+        ['Pricing','#pricing'],
+        ['Book a Session','#contact'],
+      ].map(([label, href], i) => (
+        <a href={href} class="mob-link"
+          style={`display:block;padding:12px 16px;border-radius:12px;font-size:.9375rem;text-decoration:none;transition:background .2s,color .2s;${i===5?'margin-top:8px;text-align:center;background:rgba(26,31,46,.8);border:1px solid rgba(255,255,255,.08);color:var(--c-pearl);':'color:var(--c-silver);'}`}>
+          {label}
+        </a>
+      ))}
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav-link:hover { color:var(--c-pearl) !important; background:rgba(255,255,255,.04) !important; }
+  .mob-link:hover { color:var(--c-pearl) !important; background:rgba(255,255,255,.04) !important; }
+  @media (max-width:900px) {
+    #nav-links { display:none !important; }
+    #nav-status { display:none !important; }
+    #mob-btn { display:block !important; }
+  }
+</style>
+
+<script>
+  const nav    = document.getElementById('site-nav')!;
+  const menu   = document.getElementById('mob-menu')!;
+  const btn    = document.getElementById('mob-btn')!;
+  const iOpen  = document.getElementById('ico-open')!;
+  const iClose = document.getElementById('ico-close')!;
+
+  // Scroll behaviour
+  let lastY = 0, tick = false;
+  window.addEventListener('scroll', () => {
+    if (!tick) {
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y > 60) {
+          nav.style.background = 'rgba(10,13,20,.9)';
+          nav.style.backdropFilter = 'blur(20px)';
+          nav.style.borderBottom = '1px solid rgba(255,255,255,.05)';
+          nav.style.boxShadow = '0 4px 24px rgba(0,0,0,.25)';
+        } else {
+          nav.style.background = '';
+          nav.style.backdropFilter = '';
+          nav.style.borderBottom = '';
+          nav.style.boxShadow = '';
+        }
+        nav.style.transform = (y > lastY && y > 160) ? 'translateY(-100%)' : '';
+        lastY = y; tick = false;
+      });
+      tick = true;
+    }
+  }, { passive:true });
+
+  // Mobile menu
+  btn.addEventListener('click', () => {
+    const open = menu.style.display === 'none';
+    menu.style.display = open ? 'block' : 'none';
+    btn.setAttribute('aria-expanded', String(open));
+    iOpen.style.display  = open ? 'none'  : '';
+    iClose.style.display = open ? ''      : 'none';
+    if (open) nav.style.background = 'rgba(10,13,20,.96)';
+  });
+
+  // Close menu on link click
+  document.querySelectorAll('.mob-link').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.style.display = 'none';
+      btn.setAttribute('aria-expanded','false');
+      iOpen.style.display = ''; iClose.style.display = 'none';
+    });
+  });
+
+  // Smooth scroll for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = (a as HTMLAnchorElement).getAttribute('href')!.slice(1);
+      const el = document.getElementById(id);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior:'smooth', block:'start' });
+      }
+    });
+  });
+</script>

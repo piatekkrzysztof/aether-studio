@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+export interface Props { title?: string; description?: string; }
+const {
+  title = 'Aether Studio — AI Brand Identity',
+  description = 'Generate complete visual identities, moodboards and campaign assets with AI.',
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#0D1017"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+</head>
+<body>
+  <a href="#main"
+    style="position:absolute;left:1rem;top:1rem;z-index:9999;padding:8px 16px;border-radius:8px;background:var(--c-frost);color:var(--c-void);font-size:.875rem;font-weight:500;text-decoration:none;transform:translateY(-200%);transition:transform .2s;"
+    onfocus="this.style.transform='translateY(0)'" onblur="this.style.transform='translateY(-200%)'">
+    Skip to main content
+  </a>
+  <slot name="nav"/>
+  <main id="main" tabindex="-1"><slot/></main>
+  <slot name="footer"/>
+
+  <!-- Global IntersectionObserver for data-reveal elements -->
+  <script>
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }),
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+    );
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

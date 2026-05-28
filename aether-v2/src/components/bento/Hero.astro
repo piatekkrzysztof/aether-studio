@@ -1,0 +1,287 @@
+---
+// Hero.astro — GSAP cinematic text reveal + Motion.js bento parallax
+// Tech: GSAP timeline + ScrollTrigger, vanilla JS parallax
+---
+
+<section id="hero" style="position:relative;min-height:100vh;overflow:hidden;display:flex;align-items:flex-start;padding-top:clamp(7rem,15vh,10rem);padding-bottom:5rem;">
+
+  <!-- Atmosphere -->
+  <div style="position:absolute;inset:0;pointer-events:none;" aria-hidden="true">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,#07090E 0%,#0D1017 55%,#0E0B18 100%);"></div>
+    <div id="orb-a" style="position:absolute;top:-10rem;right:-8rem;width:min(560px,60vw);height:min(560px,60vw);border-radius:50%;background:radial-gradient(circle,#A8C8DC,#8B7FA8 50%,transparent 70%);filter:blur(80px);opacity:.09;will-change:transform;"></div>
+    <div id="orb-b" style="position:absolute;bottom:-12rem;left:-6rem;width:min(480px,50vw);height:min(480px,50vw);border-radius:50%;background:radial-gradient(circle,#8B7FA8,#5A4E78 50%,transparent 70%);filter:blur(100px);opacity:.08;will-change:transform;"></div>
+    <div style="position:absolute;inset:0;opacity:.025;background-image:linear-gradient(to right,#8892A8 1px,transparent 1px),linear-gradient(to bottom,#8892A8 1px,transparent 1px);background-size:72px 72px;"></div>
+  </div>
+
+  <div style="position:relative;z-index:10;max-width:1400px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem);width:100%;">
+    <div id="hero-grid" style="display:grid;grid-template-columns:1fr 1.45fr;gap:clamp(2rem,4vw,4rem);align-items:start;">
+
+      <!-- LEFT: Copy (GSAP animates this) -->
+      <div style="display:flex;flex-direction:column;gap:2rem;padding-top:.5rem;">
+
+        <div id="hero-eyebrow" style="display:flex;align-items:center;gap:10px;opacity:0;">
+          <div class="live-dot" aria-hidden="true"></div>
+          <span class="label">AI Identity Studio &ensp;·&ensp; <span style="color:var(--c-lavender)">Editorial · Premium · Precise</span></span>
+        </div>
+
+        <!-- Headline — GSAP splits this word by word -->
+        <h1 id="hero-h1" class="display" aria-label="Brand identity imagined by AI."
+          style="font-size:var(--hero-size);font-weight:300;line-height:.92;letter-spacing:-.04em;color:var(--c-white);overflow:hidden;">
+          <div class="hero-line" style="overflow:hidden;"><span class="hero-word" style="display:inline-block;">Brand</span></div>
+          <div class="hero-line" style="overflow:hidden;"><span class="hero-word" style="display:inline-block;font-style:italic;color:var(--c-lavender);">identity</span></div>
+          <div class="hero-line" style="overflow:hidden;"><span class="hero-word" style="display:inline-block;color:var(--c-pearl);">imagined</span></div>
+          <div class="hero-line" style="overflow:hidden;"><span class="hero-word" style="display:inline-block;">by&nbsp;AI.</span></div>
+        </h1>
+
+        <p id="hero-sub" style="font-size:clamp(1rem,1.3vw + .2rem,1.125rem);font-weight:300;color:var(--c-silver);line-height:1.7;max-width:30rem;opacity:0;">
+          From prompt to full visual system — logos, moodboards, brand palettes and campaign assets.
+          Built for studios that move fast without losing craft.
+        </p>
+
+        <div id="hero-ctas" style="display:flex;flex-wrap:wrap;gap:12px;opacity:0;">
+          <a href="#demo" class="btn-primary">
+            Try the Demo
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M10 5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#generates" class="btn-ghost">What It Generates</a>
+        </div>
+
+        <div id="hero-stats" style="display:flex;gap:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(46,51,71,.8);opacity:0;">
+          {[['2,400+','Brand kits'],['94%','Client approval'],['< 3 min','First output']].map(([v,l])=>(
+            <div>
+              <div class="display" style="font-size:1.375rem;font-weight:300;color:var(--c-pearl);letter-spacing:-.02em;">{v}</div>
+              <div style="font-size:.6875rem;color:var(--c-pewter);margin-top:3px;">{l}</div>
+            </div>
+          ))}
+        </div>
+
+        <!-- GSAP badge -->
+        <div id="hero-badge" style="opacity:0;">
+          <span class="island-badge gsap">⚡ GSAP Timeline + ScrollTrigger</span>
+          &nbsp;
+          <span class="island-badge motion">〜 Motion.js Parallax</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: Bento Canvas -->
+      <div id="bento-wrap" style="will-change:transform;opacity:0;" role="region" aria-label="Brand generation preview">
+        <div id="bento" style="display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:160px 160px 100px;gap:12px;">
+
+          <!-- Card A: Featured identity — col4 row2 -->
+          <div class="bc g2" data-depth=".04" style="grid-column:span 4;grid-row:span 2;border-radius:20px;overflow:hidden;position:relative;">
+            <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0D1017,#1A1520 60%,#0E0B18);" aria-hidden="true">
+              <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.22;" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <radialGradient id="rg1" cx="30%" cy="40%" r="55%"><stop offset="0%" stop-color="#A8C8DC" stop-opacity=".85"/><stop offset="100%" stop-color="#8B7FA8" stop-opacity="0"/></radialGradient>
+                  <radialGradient id="rg2" cx="72%" cy="62%" r="45%"><stop offset="0%" stop-color="#C8A8D4" stop-opacity=".65"/><stop offset="100%" stop-color="#5A4E78" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="400" height="320" fill="url(#rg1)"/><rect width="400" height="320" fill="url(#rg2)"/>
+                <g transform="translate(200 158)" opacity=".72">
+                  <polygon points="0,-72 62,36 -62,36" stroke="#C4DAEC" stroke-width="1" fill="none" opacity=".65"/>
+                  <polygon points="0,-44 38,22 -38,22" stroke="#B4AACB" stroke-width="1.5" fill="none" opacity=".85"/>
+                  <circle cx="0" cy="0" r="7" fill="#E0EEF8" opacity=".95"/>
+                </g>
+              </svg>
+            </div>
+            <div style="position:relative;z-index:2;padding:22px;height:100%;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="label">Visual Identity — Live</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:.6875rem;color:var(--c-aurora);background:rgba(46,51,71,.55);border:1px solid rgba(168,212,200,.2);backdrop-filter:blur(12px);" role="status">
+                  <div class="live-dot" aria-hidden="true"></div>Rendering
+                </span>
+              </div>
+              <div>
+                <div class="display" style="font-size:2rem;font-weight:300;color:var(--c-pearl);letter-spacing:-.03em;">Nuvelo</div>
+                <div style="font-size:.6875rem;color:var(--c-silver);margin-top:4px;">Luxury wellness · Biophilic identity system</div>
+                <div style="display:flex;gap:8px;margin-top:16px;" aria-label="Generated palette">
+                  {['#D4CEEA','#8B7FA8','#A8D4C8','#2E3347','#F2F4F8'].map(c=>(
+                    <div style={`width:30px;height:30px;border-radius:9px;background:${c};box-shadow:0 0 0 1px rgba(255,255,255,.1);transition:transform .2s;`}
+                      onmouseover="this.style.transform='translateY(-3px)scale(1.1)'" onmouseout="this.style.transform=''"></div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div class="bc-shimmer"></div>
+          </div>
+
+          <!-- Card B: Prompt input live — col3 -->
+          <div class="bc g2" data-depth=".02" style="grid-column:span 3;border-radius:20px;overflow:hidden;position:relative;">
+            <div style="padding:22px;height:100%;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="label" style="margin-bottom:12px;">Prompt Studio</div>
+                <div style="background:rgba(13,16,23,.6);border:1px solid rgba(46,51,71,.5);border-radius:12px;padding:14px;font-size:.8125rem;color:var(--c-mist);font-weight:300;line-height:1.55;min-height:72px;" role="status" aria-live="polite">
+                  <span id="tw"></span><span style="display:inline-block;width:1.5px;height:14px;background:var(--c-frost);vertical-align:middle;margin-left:1px;animation:cblink 1.1s ease-in-out infinite;" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;">
+                <span style="font-size:.6875rem;color:var(--c-pewter);">Processing 3 variants</span>
+                <div style="display:flex;gap:4px;" aria-hidden="true">
+                  {[1.5,1.8,2.1].map(d=><div style={`width:5px;height:5px;border-radius:50%;background:var(--c-lilac);animation:pulseglow ${d}s ease-in-out infinite;`}></div>)}
+                </div>
+              </div>
+            </div>
+            <div class="bc-shimmer"></div>
+          </div>
+
+          <!-- Card C: Moodboard — col2 -->
+          <div class="bc g1" data-depth=".07" style="grid-column:span 2;border-radius:20px;overflow:hidden;position:relative;">
+            <div style="position:absolute;inset:0;background:linear-gradient(160deg,#1A1520,#0D1017);" aria-hidden="true">
+              {['rgba(168,200,220,.14)','rgba(139,127,168,.11)','rgba(200,168,212,.09)','rgba(168,212,200,.07)','rgba(168,200,220,.05)','rgba(90,78,120,.12)'].map(bg=><div style={`flex:1;background:${bg};`}></div>)}
+            </div>
+            <div style="position:relative;z-index:2;padding:18px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;">
+              <div class="label">Moodboard</div>
+              <div style="font-size:.6875rem;color:var(--c-silver);margin-top:4px;">12 references · Curated</div>
+            </div>
+          </div>
+
+          <!-- Card D: Type — col5 -->
+          <div class="bc g2" data-depth=".03" style="grid-column:span 5;border-radius:20px;overflow:hidden;position:relative;">
+            <div style="padding:22px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+              <div><div class="label" style="margin-bottom:10px;">Type System</div>
+                <div class="display" style="font-size:clamp(2rem,3.5vw,3.25rem);font-weight:300;color:var(--c-pearl);letter-spacing:-.03em;line-height:1;">Aa Bb Cc</div>
+                <div style="font-size:.6875rem;color:var(--c-pewter);margin-top:8px;letter-spacing:.1em;text-transform:uppercase;">Cormorant · Display</div>
+              </div>
+              <div style="text-align:right;">
+                {['H1 — 72px','H2 — 48px','Body — 16px','Label — 11px'].map(s=><div style="font-family:'JetBrains Mono',monospace;font-size:.625rem;color:var(--c-pewter);padding:2px 0;">{s}</div>)}
+              </div>
+            </div>
+            <div class="bc-shimmer"></div>
+          </div>
+
+          <!-- Card E: Stats — col2 -->
+          <div class="bc g2" data-depth=".09" style="grid-column:span 2;border-radius:20px;overflow:hidden;position:relative;">
+            <div style="padding:22px;height:100%;display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="label">Outputs today</div>
+              <div>
+                <div class="display" style="font-size:clamp(2.5rem,4.5vw,4.5rem);font-weight:300;color:var(--c-pearl);letter-spacing:-.04em;line-height:.9;" aria-label="847">847</div>
+                <div style="display:flex;align-items:center;gap:5px;margin-top:10px;">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 9V3M3 6l3-3 3 3" stroke="#A8D4C8" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <span style="font-size:.6875rem;color:var(--c-aurora);">+12% vs yesterday</span>
+                </div>
+              </div>
+            </div>
+            <div style="position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--c-lilac),transparent);animation:shimmer 2.5s linear infinite;opacity:.55;" aria-hidden="true"></div>
+          </div>
+
+        </div><!-- /bento -->
+      </div><!-- /bento-wrap -->
+    </div><!-- /grid -->
+
+    <!-- Scroll cue -->
+    <div id="hero-scroll-cue" style="display:flex;align-items:center;gap:12px;margin-top:4rem;opacity:0;" aria-hidden="true">
+      <div style="width:36px;height:1px;background:var(--c-stone);"></div>
+      <span class="label">Scroll to explore</span>
+      <svg style="animation:bouncey 2s ease-in-out infinite;" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M4 9l3 3 3-3" stroke="#4A5068" stroke-width="1.25" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bc { transition:transform .6s cubic-bezier(.16,1,.3,1); will-change:transform; position:relative; }
+  .bc::before { content:''; position:absolute; inset:0; border-radius:20px; background:linear-gradient(135deg,rgba(255,255,255,.07) 0%,transparent 50%); pointer-events:none; z-index:1; }
+  .bc-shimmer { position:absolute; inset:0; border-radius:20px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.03) 40%,rgba(255,255,255,.07) 50%,rgba(255,255,255,.03) 60%,transparent); background-size:200% 100%; opacity:0; pointer-events:none; z-index:3; animation:shimmer 3s linear infinite; transition:opacity .4s; }
+  .bc:hover .bc-shimmer { opacity:1; }
+
+  @media (max-width:900px) {
+    #hero-grid { grid-template-columns:1fr !important; }
+    #bento { grid-template-columns:repeat(4,1fr) !important; grid-template-rows:140px 140px 90px !important; }
+    #bento .bc:nth-child(1) { grid-column:span 4 !important; grid-row:span 1 !important; }
+    #bento .bc:nth-child(2) { grid-column:span 4 !important; }
+    #bento .bc:nth-child(3) { display:none !important; }
+    #bento .bc:nth-child(4) { grid-column:span 3 !important; }
+    #bento .bc:nth-child(5) { grid-column:span 1 !important; }
+  }
+  @media (max-width:540px) {
+    #bento { grid-template-columns:1fr 1fr !important; grid-template-rows:auto !important; }
+    #bento .bc:nth-child(1),#bento .bc:nth-child(2),#bento .bc:nth-child(4),#bento .bc:nth-child(5) { grid-column:span 2 !important; min-height:130px; }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ── GSAP HERO CINEMATIC REVEAL ──────────────────────────────────
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+  tl.to('.hero-word', {
+    y: 0, opacity: 1, duration: 1.1,
+    stagger: 0.12,
+    from: { y: '110%', opacity: 0 },
+  }, 0)
+  .to('#hero-eyebrow',    { opacity:1, y:0, duration:.7 }, 0)
+  .to('#hero-sub',        { opacity:1, y:0, duration:.8 }, .5)
+  .to('#hero-ctas',       { opacity:1, y:0, duration:.7 }, .65)
+  .to('#hero-stats',      { opacity:1, y:0, duration:.7 }, .78)
+  .to('#hero-badge',      { opacity:1, y:0, duration:.6 }, .9)
+  .to('#bento-wrap',      { opacity:1, scale:1, duration:1, ease:'power2.out' }, .35)
+  .to('#hero-scroll-cue', { opacity:1, y:0, duration:.6 }, 1.1);
+
+  // Set initial states for GSAP
+  gsap.set('.hero-word',       { y:'110%', opacity:0 });
+  gsap.set('#hero-sub',        { y:24, opacity:0 });
+  gsap.set('#hero-ctas',       { y:24, opacity:0 });
+  gsap.set('#hero-stats',      { y:24, opacity:0 });
+  gsap.set('#hero-badge',      { y:24, opacity:0 });
+  gsap.set('#bento-wrap',      { scale:.96, opacity:0 });
+  gsap.set('#hero-scroll-cue', { y:12, opacity:0 });
+
+  // Play after slight delay
+  tl.play();
+
+  // ── MOUSE PARALLAX (Motion-style manual) ────────────────────────
+  const rm  = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const mob = () => window.innerWidth < 900;
+  const cards = document.querySelectorAll<HTMLElement>('[data-depth]');
+  const orbA  = document.getElementById('orb-a');
+  const orbB  = document.getElementById('orb-b');
+  const bento = document.getElementById('bento-wrap');
+
+  if (!rm && !mob()) {
+    document.addEventListener('mousemove', e => {
+      const cx = window.innerWidth/2, cy = window.innerHeight/2;
+      const dx = (e.clientX-cx)/cx, dy = (e.clientY-cy)/cy;
+      cards.forEach(c => {
+        const d = parseFloat(c.dataset.depth||'.02');
+        c.style.transform = `translate(${dx*d*32}px,${dy*d*22}px)`;
+      });
+    });
+
+    let st = false;
+    window.addEventListener('scroll', () => {
+      if (!st) {
+        requestAnimationFrame(() => {
+          const sy = window.scrollY;
+          if (orbA) orbA.style.transform = `translateY(${sy*.13}px)`;
+          if (orbB) orbB.style.transform = `translateY(${-sy*.09}px)`;
+          if (bento) {
+            const p = Math.min(sy/600,1);
+            bento.style.transform = `perspective(1200px) rotateX(${p*-1.8}deg) translateY(${-p*18}px)`;
+          }
+          st = false;
+        });
+        st = true;
+      }
+    }, { passive:true });
+  }
+
+  // ── TYPEWRITER ──────────────────────────────────────────────────
+  const tw = document.getElementById('tw');
+  if (tw) {
+    const prompts = [
+      '"Minimal luxury skincare — muted earth tones, editorial photography, Aesop-inspired..."',
+      '"FinTech startup — trust + innovation, deep navy + electric blue, geometric precision..."',
+      '"Artisanal coffee roastery — East African story, warm amber and espresso, tactile..."',
+      '"Creative studio — brutalist editorial, black + electric yellow, unapologetically bold..."',
+    ];
+    let pi=0,ci=0,del=false,dt=60;
+    function tick(){
+      const cur=prompts[pi];
+      if(!del){tw.textContent=cur.slice(0,++ci);dt=ci===cur.length?(del=true,2800):(42+Math.random()*36);}
+      else{tw.textContent=cur.slice(0,--ci);dt=ci===0?(del=false,pi=(pi+1)%prompts.length,550):18;}
+      setTimeout(tick,dt);
+    }
+    setTimeout(tick,1600);
+  }
+</script>
